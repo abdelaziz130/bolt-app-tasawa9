@@ -107,11 +107,9 @@ export function HomePage() {
           <p className="text-gray-500 dark:text-gray-400">لا توجد منتجات</p>
         </div>
       ) : (
-        <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-3 [&>*]:mb-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {filtered.map((p) => (
-            <div key={p.id} className="break-inside-avoid">
-              <ProductCard product={p} />
-            </div>
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       )}

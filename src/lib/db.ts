@@ -366,6 +366,76 @@ export async function createReel(data: { video_url: string; caption?: string; pr
   if (error) throw error;
 }
 
+// ============= REEL LIKES & COMMENTS =============
+export async function getReelLikeCounts(reelIds: string[]): Promise<Record<string, number>> {
+  if (reelIds.length === 0) return {};
+  const { data, error } = await supabase
+    .from('reel_likes')
+    .select('reel_id')
+    .in('reel_id', reelIds);
+  if (error) throw error;
+  const counts: Record<string, number> = {};
+  for (const row of data ?? []) counts[row.reel_id] = (counts[row.reel_id] ?? 0) + 1;
+  return counts;
+}
+
+export async function getMyLikedReelIds(reelIds: string[], userId: string): Promise<string[]> {
+  if (reelIds.length === 0 || !userId) return [];
+  const { data, error } = await supabase
+    .from('reel_likes')
+    .select('reel_id')
+    .in('reel_id', reelIds)
+    .eq('user_id', userId);
+  if (error) throw error;
+  return (data ?? []).map((row) => row.reel_id as string);
+}
+
+export async function likeReel(reelId: string): Promise<void> {
+  const { error } = await supabase.from('reel_likes').insert({ reel_id: reelId });
+  if (error) throw error;
+}
+
+export async function unlikeReel(reelId: string): Promise<void> {
+  const { error } = await supabase.from('reel_likes').delete().eq('reel_id', reelId);
+  if (error) throw error;
+}
+
+export interface ReelCommentRow {
+  id: string;
+  reel_id: string;
+  user_id: string;
+  author_name: string;
+  comment: string;
+  created_at: string;
+}
+
+export async function getReelComments(reelId: string): Promise<ReelCommentRow[]> {
+  const { data, error } = await supabase
+    .from('reel_comments')
+    .select('*')
+    .eq('reel_id', reelId)
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as ReelCommentRow[];
+}
+
+export async function getReelCommentCounts(reelIds: string[]): Promise<Record<string, number>> {
+  if (reelIds.length === 0) return {};
+  const { data, error } = await supabase
+    .from('reel_comments')
+    .select('reel_id')
+    .in('reel_id', reelIds);
+  if (error) throw error;
+  const counts: Record<string, number> = {};
+  for (const row of data ?? []) counts[row.reel_id] = (counts[row.reel_id] ?? 0) + 1;
+  return counts;
+}
+
+export async function createReelComment(reelId: string, comment: string): Promise<void> {
+  const { error } = await supabase.from('reel_comments').insert({ reel_id: reelId, comment });
+  if (error) throw error;
+}
+
 // ============= ANNOUNCEMENTS =============
 export async function getActiveAnnouncements(): Promise<Announcement[]> {
   const { data, error } = await supabase

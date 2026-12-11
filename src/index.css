@@ -6,10 +6,13 @@
   html {
     font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
   }
   body {
     @apply bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    min-height: 100dvh;
   }
   * {
     transition-property: background-color, border-color, color;
@@ -164,7 +167,14 @@
 @media (min-width: 768px) {
   .mobile-bottom-nav { display: none !important; }
 }
-/* Add bottom padding for mobile nav */
+/* Add bottom padding for mobile nav (fixed 64px bar) */
 @media (max-width: 767px) {
-  .has-bottom-nav { padding-bottom: 4rem; }
+  .has-bottom-nav { padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Reels feed: hide scrollbar while keeping scroll */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Full-height shells use dynamic viewport so mobile address bars never clip */
+.h-screen-safe { height: 100vh; height: 100dvh; }

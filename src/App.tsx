@@ -42,11 +42,11 @@ import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 import { AdminProfilePage } from '@/pages/admin/AdminProfilePage';
 
 function StorefrontLayout() {
-  return <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-950 has-bottom-nav"><Ticker /><AnnouncementBanner /><Header /><main className="flex-1"><Outlet /></main><BottomNav /><PWAInstallButton /></div>;
+  return <div className="min-h-screen min-h-[100dvh] flex flex-col bg-gray-50 dark:bg-gray-950 has-bottom-nav"><Ticker /><AnnouncementBanner /><Header /><main className="flex-1"><Outlet /></main><BottomNav /><PWAInstallButton /></div>;
 }
 
 function ImmersiveLayout() {
-  return <div className="min-h-screen bg-black"><Outlet /><BottomNav /></div>;
+  return <div className="min-h-screen min-h-[100dvh] bg-black"><Outlet /><BottomNav /></div>;
 }
 
 function ProtectedRoute({ children, requireRole }: { children: React.ReactNode; requireRole?: 'merchant' | 'super_admin' }) {
